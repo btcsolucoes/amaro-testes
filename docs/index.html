@@ -1,0 +1,922 @@
+<!-- Mateus 6:33 (ARA) "Buscai, pois, em primeiro lugar, o seu reino e a sua justiça, e todas estas coisas vos serão acrescentadas." -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amaro Caf&eacute; &mdash; Card&aacute;pio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#B8973A;--gold2:#D4AF5A;--gd:#1A2118;--gd2:#2C3B2A;--cream:#F5F0E6;--cream2:#EDE4D0;--white:#fff;--txt:#1a1a1a;--txt2:#777;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--txt);overflow-x:hidden;}
+.hero{background:var(--gd);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px 60px;text-align:center;position:relative;overflow:hidden;}
+.ring{position:absolute;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;border:1px solid rgba(184,151,58,.1);}
+.r1{width:380px;height:380px;border-color:rgba(184,151,58,.2);}
+.r2{width:640px;height:640px;}
+.r3{width:900px;height:900px;border-color:rgba(184,151,58,.05);}
+.hc{position:relative;z-index:2;}
+.logo-g{display:grid;grid-template-columns:1fr 1fr;width:90px;margin:0 auto 6px;}
+.logo-g span{font-family:'Playfair Display',serif;font-size:60px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:.88;letter-spacing:-3px;}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px;}
+.divl{display:flex;align-items:center;gap:12px;width:260px;max-width:90vw;margin:0 auto 20px;}
+.dl{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold));}
+.dr{flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold));}
+.gem{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+.hname{font-family:'Playfair Display',serif;font-size:clamp(52px,12vw,96px);font-weight:900;color:#fff;line-height:.92;letter-spacing:-2px;margin-bottom:8px;}
+.hname em{color:var(--gold2);font-style:italic;}
+.hsub{font-size:13px;color:rgba(255,255,255,.38);font-weight:300;letter-spacing:1px;margin-bottom:42px;}
+.pills{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.pill{border:1px solid rgba(184,151,58,.28);border-radius:3px;padding:8px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.pl{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+.pv{font-size:12px;color:rgba(255,255,255,.6);font-weight:300;}
+.snav{position:sticky;top:0;z-index:100;background:var(--gd);border-bottom:1px solid rgba(184,151,58,.18);overflow-x:auto;scrollbar-width:none;}
+.snav::-webkit-scrollbar{display:none;}
+.nrow{display:flex;min-width:max-content;max-width:960px;margin:0 auto;padding:0 12px;}
+.nl{padding:16px 18px;font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.38);text-decoration:none;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.nl:hover,.nl.on{color:var(--gold);border-bottom-color:var(--gold);}
+.sec{max-width:960px;margin:0 auto;padding:64px 22px 0;scroll-margin-top:78px;}
+.sec:last-of-type{padding-bottom:80px;}
+.sh{display:flex;align-items:flex-end;gap:18px;margin-bottom:40px;}
+.sh::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin-bottom:5px;}
+.stag{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px;}
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,42px);font-weight:700;color:var(--gd2);line-height:1;white-space:nowrap;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:22px;}
+.grid2{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+.media-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.card{background:#fff;border-radius:6px;overflow:hidden;border:1px solid rgba(0,0,0,.07);box-shadow:0 2px 14px rgba(0,0,0,.05);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 50px rgba(0,0,0,.1);}
+.card.no-photo{border-left:3px solid var(--gold);background:linear-gradient(180deg,#fff 0%,#fdfbf5 100%);}
+.card.no-photo .cbody{padding:24px 22px;min-height:190px;}
+.card.no-photo .cname{font-size:19px;margin-bottom:10px;}
+.card.no-photo .cdesc{font-size:12px;line-height:1.75;margin-bottom:18px;}
+.card.no-photo .cfoot{margin-top:auto;}
+.beverage-card.no-photo .cbody{min-height:160px;}
+.almoco-card.no-photo .cbody{min-height:170px;}
+.cib{position:relative;height:210px;overflow:hidden;flex-shrink:0;background:var(--gd);}
+.cib img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.card:hover .cib img{transform:scale(1.06);}
+.badge{position:absolute;top:12px;left:12px;z-index:3;background:rgba(21,28,20,.85);backdrop-filter:blur(4px);border:1px solid rgba(184,151,58,.3);color:var(--gold);font-size:7px;letter-spacing:2.5px;text-transform:uppercase;padding:4px 10px;font-weight:700;}
+.cbody{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;}
+.cname{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gd2);line-height:1.25;margin-bottom:8px;}
+.cdesc{font-size:11.5px;color:var(--txt2);line-height:1.75;flex:1;margin-bottom:16px;}
+.cfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--cream2);padding-top:14px;}
+.cprice{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gd2);}
+.cprice sup{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--txt2);font-weight:400;}
+.diam{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);}
+.dcard{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:6px;padding:18px;display:flex;align-items:flex-start;gap:14px;transition:transform .25s,box-shadow .25s;}
+.dcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08);}
+.dcard-media{width:84px;height:84px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--gd);}
+.dcard-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.dcard-photo{padding:14px;flex-direction:column;gap:14px;}
+.dcard-photo .dcard-media{width:100%;height:220px;padding:12px;border-radius:16px;background:linear-gradient(180deg,#fbf8f1 0%,#f1e8d6 100%);border:1px solid rgba(184,151,58,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 24px rgba(26,33,24,.08);}
+.dcard-photo .dcard-media img{object-fit:contain;object-position:center;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(26,33,24,.10);}
+.dcard-photo .dprice{margin-top:auto;padding-top:12px;border-top:1px solid var(--cream2);width:100%;text-align:right;}
+.dico{width:44px;height:44px;flex-shrink:0;background:var(--gd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.dname{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--gd2);line-height:1.2;margin-bottom:4px;}
+.dprice{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap;flex-shrink:0;}
+.almoco-card .cib{height:190px;}
+.almoco-card .cdesc{margin-bottom:12px;}
+.beverage-card .cib{height:240px;background:var(--gd);padding:0;}
+.beverage-card .cib img{object-fit:cover;border-radius:0;background:none;box-shadow:none;}
+.beverage-card .cprice{font-size:18px;}
+.almoco-meta{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;}
+.almoco-status{grid-column:1/-1;padding:20px;}
+.almoco-text{font-size:12px;color:var(--txt2);line-height:1.7;}
+.footer{background:var(--gd);padding:60px 20px;text-align:center;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:0 18px;}
+.fname{grid-column:1/-1;font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:6px;margin-bottom:18px;}
+.fbar{grid-column:1/-1;width:50px;height:1px;background:var(--gold);margin:0 auto 18px;opacity:.5;}
+.faddr{grid-column:2;grid-row:3;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);line-height:2.2;}
+.ftel{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--gold2);margin-top:14px;}
+.product-badge{grid-column:1;grid-row:3;justify-self:start;align-self:end;width:fit-content;max-width:120px;margin:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;color:var(--gold2);}
+.qrstack-lockup{position:relative;width:82px;padding-top:12px;}
+.product-copy{position:absolute;top:0;left:0;font-family:"Valorant Bryan T","Valorant - Bryan T","Montserrat",sans-serif;font-size:.43rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:rgba(212,175,90,.9);}
+.qrstack-mark{display:block;width:82px;height:84px;object-fit:contain;}
+.qrstack-wordmark{display:block;width:126px;height:30px;object-fit:cover;object-position:center;filter:brightness(1.18) contrast(1.08);}
+
+.fi{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease;}
+.fi.in{opacity:1;transform:translateY(0);}
+@media(max-width:600px){.grid,.grid2,.media-grid{grid-template-columns:1fr;}.nl{padding:14px 11px;font-size:8px;letter-spacing:2px;}.dcard{padding:16px;}.dcard-media{width:72px;height:72px;}.footer{grid-template-columns:132px minmax(0,1fr);}.faddr{grid-column:2;}.product-badge{max-width:80px;}.qrstack-lockup{width:66px;padding-top:10px;}.product-copy{font-size:.34rem;}.qrstack-mark{width:66px;height:68px;}.qrstack-wordmark{width:102px;height:24px;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <div class="hc">
+    <div class="logo-g"><span>M</span><span>E</span><span>N</span><span>U</span></div>
+    <p class="eyebrow">Card&aacute;pio Digital</p>
+    <div class="divl"><div class="dl"></div><div class="gem"></div><div class="dr"></div></div>
+    <h1 class="hname">Amaro<br><em>Caf&eacute;</em></h1>
+    <p class="hsub">Gastronomia no cora&ccedil;&atilde;o do Recife Antigo</p>
+    <div class="pills">
+      <div class="pill"><span class="pl">Endere&ccedil;o</span><span class="pv">R. do Apolo, 182 &mdash; Recife Antigo</span></div>
+      <div class="pill"><span class="pl">Hor&aacute;rio</span><span class="pv">11:00 - 19:00</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="snav">
+  <div class="nrow">
+    <a class="nl" href="#almoco-hoje">Almo&#231;o de Hoje</a>
+    <a class="nl" href="#especial-junino">Especial Junino</a>
+    <a class="nl" href="#comidinhas">Entradinhas</a>
+    <a class="nl" href="#executivos">Executivos</a>
+    <a class="nl" href="#saladas">Saladas</a>
+    <a class="nl" href="#doces">Doces</a>
+    <a class="nl" href="#toasts">Toasts</a>
+    <a class="nl" href="#sanduiches">Sandu&#237;ches</a>
+    <a class="nl" href="#tapiocas">Tapiocas</a>
+    <a class="nl" href="#cuscuz">Cuscuz</a>
+    <a class="nl" href="#bebidas">Bebidas</a>
+    <a class="nl" href="#cafes-quentes">Caf&#233;s Quentes</a>
+    <a class="nl" href="#cafes-gelados">Caf&#233;s Gelados</a>
+    <a class="nl" href="#chas-gelados">Ch&#225;s Gelados</a>
+    <a class="nl" href="#coffee-shakes">Coffee Shakes</a>
+  </div>
+</nav>
+
+<section id="almoco-hoje" class="sec" data-endpoint="https://script.google.com/macros/s/AKfycbyB808ZoNNsP3c4QlTJU_Ny7bF2_8jPjuoLPU2_mgOs1BpXSNyKcIno6AtQgApTGyss/exec">
+  <div class="sh fi"><div><span class="stag">Atualizado Online</span><h2 class="stitle">Almo&#231;o de Hoje</h2></div></div>
+  <div id="almoco-hoje-lista" class="grid grid2 almoco-list fi">
+    <div class="dcard almoco-status">
+      <div class="almoco-meta">
+        <div class="dname">Carregando</div>
+        <p class="almoco-text">Buscando o card&#225;pio de hoje...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="especial-junino" class="sec">
+  <div class="sh fi"><div><span class="stag">Por Tempo Limitado</span><h2 class="stitle">Especial Junino</h2></div></div>
+  <div class="grid">
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/T%C3%A1bua%20Junina.jpeg" alt="T&#225;bua Junina" loading="lazy"><div class="badge">Especial Junino</div></div>
+      <div class="cbody">
+        <div class="cname">T&#225;bua Junina</div>
+        <div class="cdesc">Bolo de Tapioca, Bolo de Macaxeira, Canjica Brule&#233;, 2 Pamonhas de forno, Arroz Doce, Milho com cobertura de charque, 4 Mini Coxinhas, 2 Pa&#231;ocas, 2 Queijadinhas e 2 Quiches de Queijo do Reino</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>105,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comidinhas" class="sec">
+  <div class="sh fi"><div><span class="stag">Para Compartilhar</span><h2 class="stitle">Entradinhas</h2></div></div>
+  <div class="grid">
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Panelinha%20de%20Camar%C3%A3o.jpeg" alt="Panelinha de Camar&#245;es" loading="lazy"><div class="badge">Comidinha</div></div>
+      <div class="cbody">
+        <div class="cname">Panelinha de Camar&#245;es</div>
+        <div class="cdesc">Camar&#245;es temperados com lim&#227;o, shoyu, gengibre, lim&#227;o e azeite temperado. Acompanha torradas da casa</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>48,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Trio%20Ternurinha.jpg" alt="Trio Ternurinha" loading="lazy"><div class="badge">Comidinha</div></div>
+      <div class="cbody">
+        <div class="cname">Trio Ternurinha</div>
+        <div class="cdesc">Charque desfiada crocante, cebolas crocantes, bast&#245;es de macaxeira e creme de queijo</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>38,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Stick Pasteis de Camar&#245;es</div>
+        <div class="cdesc">3 Past&#233;is em formato de stick recheados com creme de camar&#227;o, acompanha maionese kewpie</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>36,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Past&#233;is de Charque com Queijo</div>
+        <div class="cdesc">Por&#231;&#227;o mini past&#233;is de charque com queijo</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>27,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Croqueta%20de%20Cupim.jpg" alt="Croqueta de Cupim" loading="lazy"><div class="badge">Comidinha</div></div>
+      <div class="cbody">
+        <div class="cname">Croqueta de Cupim</div>
+        <div class="cdesc">Por&#231;&#227;o com 5 croquetas de cupim</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>36,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Dadinhos%20de%20Tapioca.jpeg" alt="Dadinhos de Tapioca com Gel&#233;ia de Pimenta" loading="lazy"><div class="badge">Comidinha</div></div>
+      <div class="cbody">
+        <div class="cname">Dadinhos de Tapioca com Gel&#233;ia de Pimenta</div>
+        <div class="cdesc">10 Dadinhos de Tapioca acompanhados com Gel&#233;ia de Pimenta</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>31,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Mini%20Coxinhas.jpeg" alt="Mini Coxinhas de Frango" loading="lazy"><div class="badge">Comidinha</div></div>
+      <div class="cbody">
+        <div class="cname">Mini Coxinhas de Frango</div>
+        <div class="cdesc">10 mini coxinhas acompanhadas de maionese bacon</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>23,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/t%C3%A1bua%20do%20porto.png" alt="T&#225;bua do Porto" loading="lazy"><div class="badge">Comidinha</div></div>
+      <div class="cbody">
+        <div class="cname">T&#225;bua do Porto</div>
+        <div class="cdesc">2 Mini croissants, 4 dadinhos de tapioca, 4 mini coxinhas, 3  mini folhados, 2 quiches de queijo do reino, 2 past&#233;is de charque com queijo, 4 mini churros de doce de leite, 2 pasteis de leite condensado, 2 biscoitos artesanais, 2 croquetas de cupim</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>75,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/t%C3%A1bua%20sertaneja.png" alt="T&#225;bua Sertaneja" loading="lazy"><div class="badge">Comidinha</div></div>
+      <div class="cbody">
+        <div class="cname">T&#225;bua Sertaneja</div>
+        <div class="cdesc">1 bolo de rolo com queijo do reino, 1 bolo de noiva, 1 cartola, 2 queijadinhas, 2 quiches de carne de Sol, 5 bolinhos de macaxeira com charque, 2 croquetas de cupim</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>95,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="executivos" class="sec">
+  <div class="sh fi"><div><span class="stag">Pratos Principais</span><h2 class="stitle">Executivos</h2></div></div>
+  <div class="grid">
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Arroz%20de%20Polvo.jpg" alt="Arroz de Polvo" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Arroz de Polvo</div>
+        <div class="cdesc">Arroz com polvo e camar&#245;es frescos, cozido em seus caldos e temperados com vinagrete</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>49,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Carne%20de%20Sol%20Desarrumada.jpg" alt="Carne de Sol Desarrumada" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Carne de Sol Desarrumada</div>
+        <div class="cdesc">Carne de sol em cubos montada sobre feij&#227;o verde com molho de queijos, farofa crocante, cebola crocante e pipoca de queijo coalho</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>37,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Camar%C3%A3o%20Imperador.jpg" alt="Camar&#227;o Imperador" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Camar&#227;o Imperador</div>
+        <div class="cdesc">Camar&#245;es empanados e gratinados, com molho pomodoro, sobre pur&#234; de batatas e arroz de br&#243;colis</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>37,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Charque%20Brejeira.jpg" alt="Charque Brejeira" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Charque Brejeira</div>
+        <div class="cdesc">Charque desfiada e crocante, arroz cremoso de queijo coalho, farofa tropeira com cuscuz e feij&#227;o verde</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>37,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Cupim na Crosta</div>
+        <div class="cdesc">Cupim desfiado com mostarda e mel em crosta de queijo mu&#231;arela, maionese de alho e farofa panko, arroz de alho e batata frita</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>39,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Parmegiana%20de%20Frango.jpg" alt="Frango &#224; Parmegiana" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Frango &#224; Parmegiana</div>
+        <div class="cdesc">Frango empanado e gratinado, linguine ao tomate, fritas ou pur&#234; de batatas</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>32,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Franguinho%20da%20Moeda.jpg" alt="Franguinho da Moeda" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Franguinho da Moeda</div>
+        <div class="cdesc">Coxa de Frango temperada com Chimichurri servida com Arroz Biro-Biro e Feij&#227;o Carioca</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>32,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Galinhada Amaro</div>
+        <div class="cdesc">Bai&#227;o de arroz com fava cozido no caldo de cozimento do frango e coxa com sobrecoxa desossada frita</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>36,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Lasanha de Cupim</div>
+        <div class="cdesc">Massa fresca de lasanha intercalada com ragu de cupim montada sobre molho de queijo e molho escuro</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>42,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Maminha%20do%20Apolo.jpg" alt="Maminha do Apolo" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Maminha do Apolo</div>
+        <div class="cdesc">Maminha grelhada ao chimichurri, pur&#234; de batata, arroz de alho, picles de maxixe e crispy de cebola</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>37,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Moqueca%20de%20Camar%C3%A3o.png" alt="Moqueca de Camar&#227;o" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Moqueca de Camar&#227;o</div>
+        <div class="cdesc">Moqueca de camar&#245;es com banana da terra, lascas de coco, cubos de peixe empanado, arroz branco e pir&#227;o</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>43,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Nhoque%20de%20Batata%20Doce.jpg" alt="Nhoque de Batata Doce" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Nhoque de Batata Doce</div>
+        <div class="cdesc">Nhoque de batata doce com creme de queijo e ervas e frango crocante com parmes&#227;o e maionese kewpie</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>36,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Picadinho Carioca</div>
+        <div class="cdesc">Contra fil&#233; ao molho, arroz de couve e cenoura, feij&#227;o carioca, farofa panko e ovo frito</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>36,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Risoto de Camar&#227;o</div>
+        <div class="cdesc">Arroz arb&#243;reo cozido no caldo do camar&#227;o, camar&#245;es selados e mix de folhas frescas</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>50,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Til%C3%A1pia%20Marco%20Zero.jpg" alt="Til&#225;pia Marco Zero" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Til&#225;pia Marco Zero</div>
+        <div class="cdesc">Til&#225;pia grelhada em crosta de panko com ervas, pur&#234; de jerimum e arroz de camar&#227;o</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>44,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Til%C3%A1pia%20Crocante.jpg" alt="Til&#225;pia Crocante" loading="lazy"><div class="badge">Executivo</div></div>
+      <div class="cbody">
+        <div class="cname">Til&#225;pia Crocante</div>
+        <div class="cdesc">Til&#225;pia empanada na farinha panko e tapioca acompanhada de arroz de moqueca</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>42,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="saladas" class="sec">
+  <div class="sh fi"><div><span class="stag">Folhas &amp; Frescor</span><h2 class="stitle">Saladas</h2></div></div>
+  <div class="grid">
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Amaro</div>
+        <div class="cdesc">Mix de folhas, frango grelhado em tiras, picles de cebola roxa, bacon crocante, tomate cereja, croutons e maionese de ervas</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>32,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Camar&#227;o Croc</div>
+        <div class="cdesc">Mix de folhas, camar&#227;o empanado, picles de ab&#243;bora, tomate cereja, croutons, maionese de ervas</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>37,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Z&#233; Mariano</div>
+        <div class="cdesc">Mix de folhas, maminha fatiada, picles de maxixe, tomate cereja, croutons, maionese de bacon</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>35,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="doces" class="sec">
+  <div class="sh fi"><div><span class="stag">Sobremesas</span><h2 class="stitle">Doces</h2></div></div>
+  <div class="grid">
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Mini%20Churros%20com%20Doce%20de%20Leite.jpeg" alt="Mini Churros com Doce de Leite" loading="lazy"><div class="badge">Doce</div></div>
+      <div class="cbody">
+        <div class="cname">Mini Churros com Doce de Leite</div>
+        <div class="cdesc">Mini churros crocantes servidos com doce de leite cremoso</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>22,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Cheesecake%20no%20Palito.png" alt="Cheesecake no Palito" loading="lazy"><div class="badge">Doce</div></div>
+      <div class="cbody">
+        <div class="cname">Cheesecake no Palito</div>
+        <div class="cdesc">Picole de cheesecake com geleia de frutas vermelhas e crumble de castanha</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>20,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Canoli%20de%20Queijadinha.png" alt="Canoli de Queijadinha" loading="lazy"><div class="badge">Doce</div></div>
+      <div class="cbody">
+        <div class="cname">Canoli de Queijadinha</div>
+        <div class="cdesc">Massa de harumaki recheada com queijadinha, sorvete de creme e crumble de castanha</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>22,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Pudim</div>
+        <div class="cdesc">Pudim cremoso da casa com calda caramelizada</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>15,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Tortas</div>
+        <div class="cdesc">Consulte os sabores dispon&iacute;veis</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>19,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Cartola Amaro</div>
+        <div class="cdesc">Queijo coalho assado, banana da terra frita, queijo de manteiga derretido, a&#231;&#250;car, canela</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>34,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Rabanada com Doce Leite</div>
+        <div class="cdesc">Rabanada de p&#227;o brioche, sorvete de creme e doce de leite</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>28,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="toasts" class="sec">
+  <div class="sh fi"><div><span class="stag">Na Chapa</span><h2 class="stitle">Toasts</h2></div></div>
+  <div class="grid">
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Toast%20Ro%C3%A7ado.jpeg" alt="Ro&#231;ado" loading="lazy"><div class="badge">Toast</div></div>
+      <div class="cbody">
+        <div class="cname">Ro&#231;ado</div>
+        <div class="cdesc">Toast de p&#227;o brioche com queijo coalho chapeado, tomate cereja, picles de cebola roxa, azeite trufado</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>25,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Toast%20Princesa%20do%20Agreste.jpeg" alt="Princesa do Agreste" loading="lazy"><div class="badge">Toast</div></div>
+      <div class="cbody">
+        <div class="cname">Princesa do Agreste</div>
+        <div class="cdesc">Toast de p&#227;o brioche com queijo manteiga derretido, r&#250;cula, mel de engenho,</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>26,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sanduiches" class="sec">
+  <div class="sh fi"><div><span class="stag">Entre P&#227;es</span><h2 class="stitle">Sandu&#237;ches</h2></div></div>
+  <div class="grid">
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Recife Antigo</div>
+        <div class="cdesc">P&#227;o brioche longo, cupim desfiado, queijo do reino, vinagrete assado, maionese de bacon</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>36,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Veneza Brasileira</div>
+        <div class="cdesc">P&#227;o brioche longo, peito de frango desfiado, bacon crocante, mu&#231;arela, r&#250;cula, creme de queijo com ervas</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>33,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Sandu%C3%ADche%20Torre.jpg" alt="Torre Malakoff" loading="lazy"><div class="badge">Sandu&#237;che</div></div>
+      <div class="cbody">
+        <div class="cname">Torre Malakoff</div>
+        <div class="cdesc">P&#227;o brioche longo, carne de sol, queijo coalho, mix de folhas, maionese de bacon</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>34,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Capibaribe.png?v=fff7559" alt="Capibaribe" loading="lazy"><div class="badge">Sandu&#237;che</div></div>
+      <div class="cbody">
+        <div class="cname">Capibaribe</div>
+        <div class="cdesc">Sanduiche estilo oriental no p&#227;o de forma brioche, recheado com camar&#245;es empanados, vinagrete e maionese ervas</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>36,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Recifense.png?v=fff7559" alt="Recifense" loading="lazy"><div class="badge">Sandu&#237;che</div></div>
+      <div class="cbody">
+        <div class="cname">Recifense</div>
+        <div class="cdesc">Sanduiche estilo oriental no p&#227;o de forma brioche, recheado com coxa com sobrecoxa desossada empanada, vinagrete e maionese ervas</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>34,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tapiocas" class="sec">
+  <div class="sh fi"><div><span class="stag">Da Goma</span><h2 class="stitle">Tapiocas</h2></div></div>
+  <div class="grid">
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Cais</div>
+        <div class="cdesc">Tapioca recheada com frango , queijo coalho e rendada com queijo coalho</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>26,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Tapioca%20Le%C3%A3o%20do%20Norte.jpeg" alt="Le&#227;o do Norte" loading="lazy"><div class="badge">Tapioca</div></div>
+      <div class="cbody">
+        <div class="cname">Le&#227;o do Norte</div>
+        <div class="cdesc">Tapioca recheada com carne de sol, queijo coalho e pur&#234; de jerimum</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>25,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Aurora.png" alt="Aurora" loading="lazy"><div class="badge">Tapioca</div></div>
+      <div class="cbody">
+        <div class="cname">Aurora</div>
+        <div class="cdesc">Tapioca recheada com charque e queijo coalho, rendada com queijo coalho</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>28,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Arretada</div>
+        <div class="cdesc">Tapioca recheada com camar&#245;es salteados e cream cheese</div>
+        <div class="cfoot"><div class="cprice">Consulte</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Tapioca%20Doce%20Amaro.jpeg" alt="Doce Amaro" loading="lazy"><div class="badge">Tapioca</div></div>
+      <div class="cbody">
+        <div class="cname">Doce Amaro</div>
+        <div class="cdesc">Tapioca recheada com queijo coalho, banana da terra frita e doce de leite</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>26,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Marqu&#234;s de Olinda</div>
+        <div class="cdesc">Coco, queijo e leite condensado</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>23,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cuscuz" class="sec">
+  <div class="sh fi"><div><span class="stag">Da Casa</span><h2 class="stitle">Cuscuz</h2></div></div>
+  <div class="grid">
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Nordest&#227;o</div>
+        <div class="cdesc">Cuscuz recheado com queijo manteiga, cupim desfiado, vinagrete e montado sobre molho de tomate</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>25,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Quarentinha</div>
+        <div class="cdesc">Cuscuz recheado com queijo coalho, vinagre e ovo mexido e finalizado com charque crocante sobre creme de queijo</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>26,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bebidas" class="sec">
+  <div class="sh fi"><div><span class="stag">Geladas</span><h2 class="stitle">Bebidas</h2></div></div>
+  <div class="grid grid2">
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">Agua Mineral</div>
+      </div>
+      <div class="dprice">R$ 5,00</div>
+    </div>
+
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">&#193;gua c/ G&#225;s</div>
+      </div>
+      <div class="dprice">R$ 6,00</div>
+    </div>
+
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">Cerveja Heineken</div>
+      </div>
+      <div class="dprice">R$ 12,00</div>
+    </div>
+
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">Limonada Su&#237;&#231;a</div>
+      </div>
+      <div class="dprice">R$ 14,00</div>
+    </div>
+
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">H2O</div>
+      </div>
+      <div class="dprice">R$ 10,00</div>
+    </div>
+
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">Refrigerante</div>
+      </div>
+      <div class="dprice">R$ 8,00</div>
+    </div>
+
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">Schweppes Citrus</div>
+      </div>
+      <div class="dprice">R$ 9,00</div>
+    </div>
+
+    <div class="dcard fi">
+      <div class="almoco-meta">
+        <div class="dname">Suco da Polpa</div>
+      </div>
+      <div class="dprice">R$ 8,00</div>
+    </div>
+  </div>
+</section>
+
+<section id="cafes-quentes" class="sec">
+  <div class="sh fi"><div><span class="stag">Cafeteria</span><h2 class="stitle">Caf&#233;s Quentes</h2></div></div>
+  <div class="grid">
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Caf&#233; Expresso</div>
+        <div class="cdesc">P, G ou com chantilly</div>
+        <div class="cfoot"><div class="cprice">P R$ 10,00 / G R$ 13,00 / Chantilly R$ 17,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Caf%C3%A9%20Filtrado.jpeg" alt="Caf&#233; Filtrado" loading="lazy"><div class="badge">Cafeteria</div></div>
+      <div class="cbody">
+        <div class="cname">Caf&#233; Filtrado</div>
+        <div class="cdesc">Caf&#233; filtrado preparado na hora, leve e arom&aacute;tico</div>
+        <div class="cfoot"><div class="cprice">R$ 15,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Caf&#233; com Leite</div>
+        <div class="cdesc">P, G ou com chantilly</div>
+        <div class="cfoot"><div class="cprice">P R$ 11,00 / G R$ 14,00 / Chantilly R$ 18,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Capuccino</div>
+        <div class="cdesc">Tradicional ou com chantilly</div>
+        <div class="cfoot"><div class="cprice">R$ 15,00 / Chantilly R$ 19,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Chocolate Quente</div>
+        <div class="cdesc">Dispon&#237;vel em dois tamanhos</div>
+        <div class="cfoot"><div class="cprice">R$ 16,00 / R$ 20,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Vienense.jpeg" alt="Capuccino Vienense" loading="lazy"><div class="badge">Cafeteria</div></div>
+      <div class="cbody">
+        <div class="cname">Capuccino Vienense</div>
+        <div class="cdesc">Nutella, caf&#233; expresso, leite vaporizado, finalizado com chantilly</div>
+        <div class="cfoot"><div class="cprice">R$ 25,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Mocha%20Doce%20de%20Leite.jpeg" alt="Mocha Doce de Leite" loading="lazy"><div class="badge">Cafeteria</div></div>
+      <div class="cbody">
+        <div class="cname">Mocha Doce de Leite</div>
+        <div class="cdesc">Doce de leite, caf&#233; expresso e leite vaporizado</div>
+        <div class="cfoot"><div class="cprice">R$ 25,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cafes-gelados" class="sec">
+  <div class="sh fi"><div><span class="stag">Caf&#233;s com Gelo</span><h2 class="stitle">Caf&#233;s Gelados</h2></div></div>
+  <div class="grid">
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Abacaxi Refresh</div>
+        <div class="cdesc">Xarope de abacaxi, xarope de gengibre e caf&#233; gelado</div>
+        <div class="cfoot"><div class="cprice">R$ 18,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Amarelo%20Picante.jpeg" alt="Amarelo Picante" loading="lazy"><div class="badge">Gelado</div></div>
+      <div class="cbody">
+        <div class="cname">Amarelo Picante</div>
+        <div class="cdesc">Xarope de maracuj&#225;, xarope de pimenta, caf&#233; gelado e espuma de lim&#227;o</div>
+        <div class="cfoot"><div class="cprice">R$ 18,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Iced Latte</div>
+        <div class="cdesc">Leite, xarope de baunilha, caf&#233; expresso e gelo</div>
+        <div class="cfoot"><div class="cprice">R$ 18,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Laranja%20Toffee.jpeg" alt="Laranja Toffee" loading="lazy"><div class="badge">Gelado</div></div>
+      <div class="cbody">
+        <div class="cname">Laranja Toffee</div>
+        <div class="cdesc">Xarope de laranja, sumo de lim&#227;o, caf&#233; expresso e espuma de lim&#227;o</div>
+        <div class="cfoot"><div class="cprice">R$ 18,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Nutella%20Latte.jpeg" alt="Nutella Latte" loading="lazy"><div class="badge">Gelado</div></div>
+      <div class="cbody">
+        <div class="cname">Nutella Latte</div>
+        <div class="cdesc">Leite, Nutella, caf&#233; expresso e chantilly</div>
+        <div class="cfoot"><div class="cprice">R$ 25,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Tea Coffee</div>
+        <div class="cdesc">Ch&#225; de hibisco, caf&#233; gelado e espuma de lim&#227;o</div>
+        <div class="cfoot"><div class="cprice">R$ 18,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chas-gelados" class="sec">
+  <div class="sh fi"><div><span class="stag">Infus&#245;es Geladas</span><h2 class="stitle">Ch&#225;s Gelados</h2></div></div>
+  <div class="grid grid2">
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Hibisco com Lim&#227;o</div>
+        <div class="cdesc">Ch&aacute; gelado de hibisco com lim&atilde;o, leve, c&iacute;trico e refrescante</div>
+        <div class="cfoot"><div class="cprice">R$ 16,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card beverage-card no-photo fi">
+      <div class="cbody">
+        <div class="cname">Folhas de Amora com Morangos</div>
+        <div class="cdesc">Ch&aacute; gelado de folhas de amora com morangos, frutado e refrescante</div>
+        <div class="cfoot"><div class="cprice">R$ 18,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coffee-shakes" class="sec">
+  <div class="sh fi"><div><span class="stag">Gelados</span><h2 class="stitle">Coffee Shakes</h2></div></div>
+  <div class="grid">
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Avexado.jpg" alt="Avexado" loading="lazy"><div class="badge">Coffee Shake</div></div>
+      <div class="cbody">
+        <div class="cname">Avexado</div>
+        <div class="cdesc">Sorvete de creme, sorvete de chocolate, leite, caf&#233;, chantilly</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>20,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Oxente.jpg" alt="Oxente" loading="lazy"><div class="badge">Coffee Shake</div></div>
+      <div class="cbody">
+        <div class="cname">Oxente</div>
+        <div class="cdesc">Sorvete de chocolate, leite, caf&#233;, chantilly</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>20,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <div class="cib"><img src="fotos%20de%20pratos/Vixe%20Maria.jpg" alt="Vixe Maria" loading="lazy"><div class="badge">Coffee Shake</div></div>
+      <div class="cbody">
+        <div class="cname">Vixe Maria</div>
+        <div class="cdesc">Sorvete de creme, doce de leite, leite, chantilly</div>
+        <div class="cfoot"><div class="cprice"><sup>R$&nbsp;</sup>22,00</div><div class="diam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="fname">AMARO</div>
+  <div class="fbar"></div>
+  <div class="faddr">R. do Apolo, 182 &mdash; Recife Antigo, PE<br>CEP 50030-220</div>
+  <div class="product-badge" aria-label="Um produto QrStack">
+    <div class="qrstack-lockup">
+      <span class="product-copy">Um produto</span>
+      <img class="qrstack-mark" src="assets/qrstack-mark.png" alt="" aria-hidden="true">
+    </div>
+    <img class="qrstack-wordmark" src="assets/qrstack-wordmark.png" alt="QrStack">
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.07});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nl');
+const setNavAtiva=id=>{nls.forEach(l=>l.classList.remove('on'));const a=document.querySelector(`.nl[href="#${id}"]`);if(a){a.classList.add('on');a.scrollIntoView({inline:'center',block:'nearest'});}};
+nls.forEach(l=>l.addEventListener('click',()=>setNavAtiva(l.getAttribute('href')?.slice(1)||'')));
+const nio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)setNavAtiva(x.target.id);});},{rootMargin:'-18% 0px -70% 0px'});
+secs.forEach(s=>nio.observe(s));
+const almocoHojeSec=document.querySelector('#almoco-hoje');
+const almocoHojeLista=document.querySelector('#almoco-hoje-lista');
+const almocoHojeNav=document.querySelector('.nl[href="#almoco-hoje"]');
+const almocoHojeTitulo=almocoHojeSec?.querySelector('.stitle');
+const almocoHojeEndpoint=almocoHojeSec?.dataset.endpoint||'';
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hojeIso=()=>{const d=new Date();const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,'0');const day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;};
+const normalizarData=v=>{if(!v)return '';if(typeof v==='string'){const m=v.match(/^(\d{4}-\d{2}-\d{2})/);if(m)return m[1];}const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10);};
+const normalizarNome=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const fotosPratos={'arretada':'','ze mariano':'','tea coffee':'','cafe expresso':'fotos%20de%20pratos/Caf%C3%A9%20Expresso.png','tabua sertaneja':'fotos%20de%20pratos/t%C3%A1bua%20sertaneja.png','tabua junina':'fotos%20de%20pratos/T%C3%A1bua%20Junina.jpeg','cupim na crosta':'','quarentinha':'','tortas':'','recife antigo':'','chocolate quente':'fotos%20de%20pratos/Chocolate%20Quente.png','capuccino':'fotos%20de%20pratos/Capuccino.png','pasteis de charque com queijo':'','cafe com leite':'fotos%20de%20pratos/Caf%C3%A9%20com%20Leite.png','cheesecake no palito':'fotos%20de%20pratos/Cheesecake%20no%20Palito.png','lasanha de cupim':'','nordestao':'','iced latte':'','camarao croc':'','stick pasteis de camaroes':'','stick de pastel de camarao':'','veneza brasileira':'','tabua do porto':'fotos%20de%20pratos/t%C3%A1bua%20do%20porto.png','rabanada com doce leite':'','rabanada com doce de leite':'','capibaribe':'fotos%20de%20pratos/Capibaribe.png?v=fff7559','amaro':'','risoto de camarao':'','marques de olinda':'','abacaxi refresh':'','aurora':'fotos%20de%20pratos/Aurora.png','cais':'','recifense':'fotos%20de%20pratos/Recifense.png?v=fff7559','pudim':'','picadinho carioca':'','cartola amaro':'','cartola':'','canoli de queijadinha':'fotos%20de%20pratos/Canoli%20de%20Queijadinha.png','folhas de amora com morangos':'','hibisco com limao':'','amarelo picante':'fotos%20de%20pratos/Amarelo%20Picante.jpeg','arroz de polvo':'fotos%20de%20pratos/Arroz%20de%20Polvo.jpg','avexado':'fotos%20de%20pratos/Avexado.jpg','cafe filtrado':'fotos%20de%20pratos/Caf%C3%A9%20Filtrado.jpeg','camarao imperador':'fotos%20de%20pratos/Camar%C3%A3o%20Imperador.jpg','carne de sol desarrumada':'fotos%20de%20pratos/Carne%20de%20Sol%20Desarrumada.jpg','charque brejeira':'fotos%20de%20pratos/Charque%20Brejeira.jpg','croqueta de cupim':'fotos%20de%20pratos/Croqueta%20de%20Cupim.jpg','dadinhos de tapioca':'fotos%20de%20pratos/Dadinhos%20de%20Tapioca.jpeg','franguinho da moeda':'fotos%20de%20pratos/Franguinho%20da%20Moeda.jpg','laranja toffee':'fotos%20de%20pratos/Laranja%20Toffee.jpeg','maminha do apolo':'fotos%20de%20pratos/Maminha%20do%20Apolo.jpg','mini churros com doce de leite':'fotos%20de%20pratos/Mini%20Churros%20com%20Doce%20de%20Leite.jpeg','mini coxinhas':'fotos%20de%20pratos/Mini%20Coxinhas.jpeg','mocha doce de leite':'fotos%20de%20pratos/Mocha%20Doce%20de%20Leite.jpeg','moqueca de peixe':'fotos%20de%20pratos/Moqueca%20de%20Peixe.jpg','nhoque de batata doce':'fotos%20de%20pratos/Nhoque%20de%20Batata%20Doce.jpg','nutella latte':'fotos%20de%20pratos/Nutella%20Latte.jpeg','oxente':'fotos%20de%20pratos/Oxente.jpg','panelinha de camarao':'fotos%20de%20pratos/Panelinha%20de%20Camar%C3%A3o.jpeg','parmegiana de frango':'fotos%20de%20pratos/Parmegiana%20de%20Frango.jpg','sanduiche torre':'fotos%20de%20pratos/Sandu%C3%ADche%20Torre.jpg','sticks de peixe crocante':'fotos%20de%20pratos/Sticks%20de%20Peixe%20Crocante.jpg','tapioca doce amaro':'fotos%20de%20pratos/Tapioca%20Doce%20Amaro.jpeg','tapioca leao do norte':'fotos%20de%20pratos/Tapioca%20Le%C3%A3o%20do%20Norte.jpeg','tapioca morango do nordeste':'fotos%20de%20pratos/Tapioca%20Morango%20do%20Nordeste.jpeg','tilapia crocante':'fotos%20de%20pratos/Til%C3%A1pia%20Crocante.jpg','tilapia marco zero':'fotos%20de%20pratos/Til%C3%A1pia%20Marco%20Zero.jpg','toast princesa do agreste':'fotos%20de%20pratos/Toast%20Princesa%20do%20Agreste.jpeg','toast rocado':'fotos%20de%20pratos/Toast%20Ro%C3%A7ado.jpeg','trio ternurinha':'fotos%20de%20pratos/Trio%20Ternurinha.jpg','vienense':'fotos%20de%20pratos/Vienense.jpeg','vixe maria':'fotos%20de%20pratos/Vixe%20Maria.jpg','panelinha de camaroes':'fotos%20de%20pratos/Panelinha%20de%20Camar%C3%A3o.jpeg','dadinhos de tapioca com geleia de pimenta':'fotos%20de%20pratos/Dadinhos%20de%20Tapioca.jpeg','dadinhos de tapioca com charque e geleia de pimenta':'fotos%20de%20pratos/Dadinhos%20de%20Tapioca.jpeg','mini coxinhas de frango':'fotos%20de%20pratos/Mini%20Coxinhas.jpeg','torre malakoff':'fotos%20de%20pratos/Sandu%C3%ADche%20Torre.jpg','rocado':'fotos%20de%20pratos/Toast%20Ro%C3%A7ado.jpeg','princesa do agreste':'fotos%20de%20pratos/Toast%20Princesa%20do%20Agreste.jpeg','leao do norte':'fotos%20de%20pratos/Tapioca%20Le%C3%A3o%20do%20Norte.jpeg','doce amaro':'fotos%20de%20pratos/Tapioca%20Doce%20Amaro.jpeg','frango a parmegiana':'fotos%20de%20pratos/Parmegiana%20de%20Frango.jpg','galinhada amaro':'','moqueca de camarao':'fotos%20de%20pratos/Moqueca%20de%20Camar%C3%A3o.png','capuccino vienense':'fotos%20de%20pratos/Vienense.jpeg'};
+['cafe expresso','cafe com leite','capuccino','chocolate quente','cupim na crosta'].forEach(nome=>{fotosPratos[nome]='';});
+const obterImagemPrato=nome=>fotosPratos[normalizarNome(nome)]||'';
+const descricoesPratos=Array.from(document.querySelectorAll('#executivos .card')).reduce((acc,card)=>{const nome=card.querySelector('.cname')?.textContent?.trim();const descricao=card.querySelector('.cdesc')?.textContent?.trim();if(nome&&descricao)acc[normalizarNome(nome)]=descricao;return acc;},{});
+const obterDescricaoPrato=item=>{if(typeof item?.descricao==='string'&&item.descricao.trim())return item.descricao.trim();return descricoesPratos[normalizarNome(item?.prato)]||'Seleção especial disponível hoje no almoço.';};
+if(almocoHojeNav)almocoHojeNav.innerHTML='Almo&ccedil;o de Hoje';
+if(almocoHojeTitulo)almocoHojeTitulo.innerHTML='Almo&ccedil;o de Hoje';
+if(almocoHojeLista)almocoHojeLista.classList.remove('grid2');
+if(almocoHojeLista?.querySelector('.almoco-text'))almocoHojeLista.querySelector('.almoco-text').innerHTML='Buscando o card&aacute;pio de hoje...';
+const renderStatus=msg=>{if(!almocoHojeLista)return;almocoHojeLista.innerHTML=`<div class="dcard almoco-status"><div class="almoco-meta"><div class="dname">Almo&ccedil;o de Hoje</div><p class="almoco-text">${escapeHtml(msg)}</p></div></div>`;};
+const renderPratos=pratos=>{if(!almocoHojeLista)return;almocoHojeLista.innerHTML=pratos.map(item=>`<article class="dcard"><div class="almoco-meta"><span class="stag">Prato do dia</span><div class="dname">${escapeHtml(item.prato)}</div></div><div class="dprice">${brl.format(Number(item.preco))}</div></article>`).join('');};
+const carregarAlmocoHoje=async()=>{if(!almocoHojeLista)return;if(!almocoHojeEndpoint||almocoHojeEndpoint==='COLE_AQUI_A_URL_DO_WEB_APP'){renderStatus('N&atilde;o foi poss&iacute;vel carregar o card&aacute;pio de hoje.');return;}try{const res=await fetch(almocoHojeEndpoint,{cache:'no-store'});if(!res.ok)throw new Error('request_failed');const data=await res.json();const pratos=Array.isArray(data)?data:(data&&data.ok===true&&Array.isArray(data.pratos)?data.pratos:null);if(!pratos)throw new Error('invalid_payload');const pratosHoje=pratos.filter(item=>item&&typeof item.prato==='string'&&item.prato.trim()&&Number.isFinite(Number(item.preco))&&normalizarData(item.data)===hojeIso());if(!pratosHoje.length){renderStatus('Card&aacute;pio de hoje ainda n&atilde;o informado.');return;}renderPratos(pratosHoje);}catch(err){renderStatus('N&atilde;o foi poss&iacute;vel carregar o card&aacute;pio de hoje.');}};
+const renderStatusBonito=msg=>{if(!almocoHojeLista)return;almocoHojeLista.innerHTML=`<div class="dcard almoco-status"><div class="almoco-meta"><div class="dname">Almo&ccedil;o de Hoje</div><p class="almoco-text">${escapeHtml(msg)}</p></div></div>`;};
+const renderPratosBonito=pratos=>{if(!almocoHojeLista)return;const unicos=[...new Map(pratos.map(item=>{const prato=item.prato.trim();return [`${normalizarNome(prato)}|${Number(item.preco)}`,{...item,prato}];})).values()];almocoHojeLista.innerHTML=unicos.map(item=>{const imagem=obterImagemPrato(item.prato);const descricao=obterDescricaoPrato(item);const media=imagem?`<div class="cib"><img src="${imagem}" alt="${escapeHtml(item.prato)}" loading="lazy"><div class="badge">Almo&ccedil;o</div></div>`:'';return `<article class="card fi almoco-card${media?'':' no-photo'}">${media}<div class="cbody"><div class="cname">${escapeHtml(item.prato)}</div><div class="cdesc">${escapeHtml(descricao)}</div><div class="cfoot"><div class="cprice">${brl.format(Number(item.preco))}</div><div class="diam"></div></div></div></article>`;}).join('');almocoHojeLista.querySelectorAll('.fi').forEach(el=>io.observe(el));};
+const carregarAlmocoHojeBonito=async()=>{if(!almocoHojeLista)return;if(!almocoHojeEndpoint||almocoHojeEndpoint==='COLE_AQUI_A_URL_DO_WEB_APP'){renderStatusBonito('N\u00e3o foi poss\u00edvel carregar o card\u00e1pio de hoje.');return;}try{const res=await fetch(almocoHojeEndpoint,{cache:'no-store'});if(!res.ok)throw new Error('request_failed');const data=await res.json();const pratos=Array.isArray(data)?data:(data&&data.ok===true&&Array.isArray(data.pratos)?data.pratos:null);if(!pratos)throw new Error('invalid_payload');const pratosHoje=pratos.filter(item=>item&&typeof item.prato==='string'&&item.prato.trim()&&Number.isFinite(Number(item.preco))&&normalizarData(item.data)===hojeIso());if(!pratosHoje.length){renderStatusBonito('Card\u00e1pio de hoje ainda n\u00e3o informado.');return;}renderPratosBonito(pratosHoje);}catch(err){renderStatusBonito('N\u00e3o foi poss\u00edvel carregar o card\u00e1pio de hoje.');}};
+carregarAlmocoHojeBonito();
+</script>
+</body>
+</html>
+
+
+
